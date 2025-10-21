@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Realistic Theme & Templates Generator</title>
+  <link rel="stylesheet" href="/assets/styles.css"/>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Realistic Theme & Templates Generator</h1>
+      <p>Generate realistic, high-resolution Themes, Templates, Logos, Tags, and Labels (public demo).</p>
+    </header>
+
+    <main class="main">
+      <aside class="controls">
+        <label>Image Provider
+          <select id="provider">
+            <option value="stability">Stability</option>
+            <option value="openai">OpenAI</option>
+          </select>
+        </label>
+
+        <label>Design Type
+          <select id="designType">
+            <option value="theme">Theme</option>
+            <option value="template">Template</option>
+            <option value="logo">Logo</option>
+            <option value="tag">Brand Tag</option>
+            <option value="label">Label</option>
+          </select>
+        </label>
+
+        <label>Prompt
+          <textarea id="prompt" rows="5" placeholder="Describe the design (e.g. minimalist gold logo with embossed text 'Aurora')"></textarea>
+        </label>
+
+        <label>Brand Text
+          <input id="brandText" placeholder="Brand name (optional)"/>
+        </label>
+
+        <label>Primary Color
+          <input id="primaryColor" type="color" value="#D4AF37"/>
+        </label>
+
+        <div class="row">
+          <button id="generateBtn">Generate</button>
+          <button id="downloadBtn" disabled>Download</button>
+        </div>
+
+        <div class="row">
+          <button id="exportSvgBtn" disabled>Export SVG</button>
+          <button id="layeredBtn" disabled>Layered ZIP</button>
+          <button id="psdBtn" disabled>Export PSD</button>
+        </div>
+
+        <div class="row">
+          <button id="shopifyBtn" disabled>Shopify CSV</button>
+        </div>
+
+        <div id="status">Ready.</div>
+        <div id="variations"></div>
+      </aside>
+
+      <section class="preview">
+        <div id="previewInner">
+          <div id="canvasWrap">
+            <img id="previewImage" src="/assets/sample_transparent.png" alt="Preview"/>
+            <div id="overlayText">Your Brand</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <small>Deploy via GitHub → Railway. Configure API keys in Railway variables.</small>
+    </footer>
+  </div>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>
